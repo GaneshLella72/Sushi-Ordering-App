@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sakura Sushi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🍣 Sakura Sushi <small>さくら寿司</small></h1>
+  <nav>
+    <button data-view="menu" class="active">Menu</button>
+    <button data-view="cart">Cart (<span id="count">0</span>)</button>
+    <button data-view="orders">My Orders</button>
+    <button data-view="admin">Admin</button>
+  </nav>
+</header>
+<main>
+  <section id="menu">
+    <div class="tools">
+      <input id="search" placeholder="Search sushi..." aria-label="Search">
+      <select id="category" aria-label="Category"></select>
+    </div>
+    <div id="items" class="grid"></div>
+  </section>
+  <section id="cart" hidden>
+    <div id="lines"></div>
+    <form id="checkout">
+      <h2>Delivery details</h2>
+      <input name="name" placeholder="Name" required>
+      <input name="phone" placeholder="10-digit phone" pattern="[0-9]{10}" required>
+      <textarea name="address" placeholder="Address" required></textarea>
+      <select name="payment"><option>Cash on delivery</option><option>UPI on delivery</option></select>
+      <button>Place order</button>
+    </form>
+  </section>
+  <section id="orders" hidden></section>
+  <section id="admin" hidden></section>
+</main>
+<div id="toast" role="status"></div>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
